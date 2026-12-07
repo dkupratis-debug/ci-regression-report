@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "tests": {
+    "tests.test_cart::test_cart_lists_added_items[chromium]": "passed",
+    "tests.test_cart::test_removing_item_from_cart_updates_contents[chromium]": "passed",
+    "tests.test_inventory::test_add_and_remove_items_updates_cart_badge[chromium]": "passed",
+    "tests.test_inventory::test_problem_user_catalog_images_are_broken[chromium]": "passed",
+    "tests.test_inventory::test_sort_by_price_low_to_high[chromium]": "passed",
+    "tests.test_login::test_invalid_password_shows_error[chromium]": "passed",
+    "tests.test_login::test_locked_out_user_sees_error[chromium]": "passed",
+    "tests.test_login::test_logout_returns_to_login[chromium]": "passed",
+    "tests.test_login::test_standard_user_can_log_in[chromium]": "passed"
+  }
+}
