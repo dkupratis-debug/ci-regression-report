@@ -2,6 +2,20 @@
 
 Compare two test runs by stable test ID. See which test broke, which one recovered, and which signals disappeared when tests were skipped or removed.
 
+## Compare two recorded Playwright runs
+
+Both runs passed. The full suite ran 12 tests, and a deliberate checkout filter reduced the candidate to 9. The report returns **1** for review and names the three missing checkout checks. [Evidence and reproduction instructions](examples/playwright/README.md)
+
+```powershell
+python ci_regression_report.py examples/playwright/baseline.json examples/playwright/candidate.json
+```
+
+You can also create snapshots from completed pytest JUnit reports. The converter uses each testcase’s `classname::name` and writes only test IDs and outcomes to standard output.
+
+```powershell
+python junit_to_snapshot.py path/to/pytest-report.xml
+```
+
 ## Try the fictional release review
 
 From this folder, run the following commands with Python 3.11 or newer. There are no packages to install.
@@ -51,7 +65,7 @@ Added tests that fail or skip are also listed as failures or skips. Existing ski
 python -B -m unittest discover -s tests -v
 ```
 
-The tests cover the fictional release review, identical counts with moving failures, new and existing failures, restored execution, skipped tests, malformed input, and size limits.
+The tests cover the recorded and fictional release examples, identical counts with moving failures, new and existing failures, restored execution, skipped tests, malformed input, size limits, and JUnit conversion.
 
 ## License
 

@@ -13,6 +13,22 @@ EXAMPLES = ROOT / "examples"
 
 
 class ReportTests(unittest.TestCase):
+    def test_recorded_playwright_run_flags_passing_but_narrower_suite(self):
+        evidence = EXAMPLES / "playwright"
+        report = compare(read_snapshot(evidence / "baseline.json"),
+                         read_snapshot(evidence / "candidate.json"))
+        self.assertEqual(report["decision"], "review_required")
+        self.assertEqual(report["counts"]["baseline"], {"passed": 12, "failed": 0, "skipped": 0})
+        self.assertEqual(report["counts"]["current"], {"passed": 9, "failed": 0, "skipped": 0})
+        self.assertEqual(
+            report["changes"]["removed"],
+            {
+                "tests.test_checkout::test_checkout_completes_with_thank_you[chromium]": "passed",
+                "tests.test_checkout::test_checkout_requires_first_name[chromium]": "passed",
+                "tests.test_checkout::test_checkout_requires_postal_code[chromium]": "passed",
+            },
+        )
+
     def test_fictional_run_explains_equal_pass_counts(self):
         report = compare(read_snapshot(EXAMPLES / "baseline.json"),
                          read_snapshot(EXAMPLES / "candidate.json"))
