@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "tests": {
+    "billing.export.columns": "passed",
+    "billing.export.totals": "passed",
+    "search.date-filter": "failed",
+    "search.empty-state": "skipped",
+    "session.expiry": "passed",
+    "support.demo.banner": "skipped"
+  }
+}

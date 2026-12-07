@@ -1,0 +1,58 @@
+# CI Regression Report
+
+Compare two test runs by stable test ID. See which test broke, which one recovered, and which signals disappeared when tests were skipped or removed.
+
+## Try the fictional release review
+
+From this folder, run the following commands with Python 3.11 or newer. There are no packages to install.
+
+```powershell
+python ci_regression_report.py examples/baseline.json examples/candidate.json
+python ci_regression_report.py examples/baseline.json examples/candidate.json --format json
+```
+
+Both runs of the fictional billing app show **3 passed, 1 failed, and 2 skipped**. Reviewing the IDs reveals five changes to existing tests and one addition.
+
+| Finding | Evidence |
+| --- | --- |
+| New failure | `session.expiry` passed before and now fails. |
+| New skip | `billing.export.totals` ran before and is now skipped. |
+| Removed | `billing.export.columns` passed before and is missing from the candidate snapshot. |
+| Recovered | `search.date-filter` failed before and now passes. |
+| Execution restored | `search.empty-state` was skipped before and now passes. |
+| Added | `billing.invoice.currency` appears in the candidate and passes. |
+
+The example returns **1**. A reviewer should investigate the session failure and confirm that export checks were skipped or removed intentionally.
+
+## Snapshot format
+
+```json
+{
+  "schema_version": 1,
+  "tests": {
+    "billing.export.totals": "passed",
+    "session.expiry": "skipped"
+  }
+}
+```
+
+- Each snapshot is a UTF-8 JSON file up to 256,000 bytes with 1 to 2,000 tests.
+- Use stable IDs from your test runner or export. IDs must be 1 to 128 characters and start with an ASCII letter, digit, or underscore. The remaining characters can also include dots, slashes, colons, hashes, brackets, and hyphens.
+- Each status is `passed`, `failed`, or `skipped`. Duplicate keys and extra fields are rejected.
+- Use snapshots with comparable suite scope. If CI shards or filters changed, confirm that with the release owner before treating missing IDs as losses.
+
+Exit **0** means there are no review flags under the comparison rules. Exit **1** means a current failure, newly skipped test, or removed ID needs review. Exit **2** means an input could not be read or validated. Both report formats preserve that exit behavior.
+
+Added tests that fail or skip are also listed as failures or skips. Existing skipped tests remain visible in the counts. The report describes what the snapshots record and cannot determine whether the changed behavior is intentional. The CLI reads the two supplied files and writes the report to standard output. It does not run tests or make network requests.
+
+## Test
+
+```powershell
+python -B -m unittest discover -s tests -v
+```
+
+The tests cover the fictional release review, identical counts with moving failures, new and existing failures, restored execution, skipped tests, malformed input, and size limits.
+
+## License
+
+[MIT](LICENSE)
