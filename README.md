@@ -1,5 +1,7 @@
 # CI Regression Report
 
+[![CI on main](https://github.com/dkupratis-debug/ci-regression-report/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/dkupratis-debug/ci-regression-report/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+
 Compare two test runs by stable test ID. See which test broke, which one recovered, and which signals disappeared when tests were skipped or removed.
 
 ## Compare two recorded Playwright runs
