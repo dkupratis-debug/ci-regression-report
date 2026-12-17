@@ -4,6 +4,8 @@
 
 Compare two test runs by stable test ID. See which test broke, which one recovered, and which signals disappeared when tests were skipped or removed.
 
+![Terminal demo of ci_regression_report.py on the sample billing snapshots. Both runs show 3 passed, 1 failed, and 2 skipped. The report names session.expiry as a new failure, billing.export.totals as a new skip, search.date-filter as recovered, search.empty-state as execution restored, billing.invoice.currency as added, and billing.export.columns as removed. The shell then prints exit code 1.](docs/sample-regression-report.gif)
+
 ## Compare two recorded Playwright runs
 
 Both runs passed. The full suite ran 12 tests, and a deliberate checkout filter reduced the candidate to 9. The report returns **1** for review and names the three missing checkout checks. [Evidence and reproduction instructions](examples/playwright/README.md)
