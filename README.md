@@ -20,6 +20,8 @@ You can also create snapshots from completed pytest JUnit reports. The converter
 python junit_to_snapshot.py path/to/pytest-report.xml
 ```
 
+[Follow Dave on GitHub](https://github.com/dkupratis-debug) for Python checks that find missing tests in passing builds.
+
 ## Try the fictional release review
 
 From this folder, run the following commands with Python 3.11 or newer. There are no packages to install.
