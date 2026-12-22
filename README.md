@@ -1,6 +1,6 @@
 # CI Regression Report
 
-[![CI on main](https://github.com/dkupratis-debug/ci-regression-report/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/dkupratis-debug/ci-regression-report/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![CI on main](https://github.com/dkupratis-debug/ci-regression-report/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/dkupratis-debug/ci-regression-report/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Compare two test runs by stable test ID. See which test broke, which one recovered, and which signals disappeared when tests were skipped or removed.
 
