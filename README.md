@@ -20,6 +20,10 @@ You can also create snapshots from completed pytest JUnit reports. The converter
 python junit_to_snapshot.py path/to/pytest-report.xml
 ```
 
+The converter accepts flat completed pytest suites whose explicit `tests` counts match their testcase records. Optional suite or root `failures`, `errors` and `skipped` counts must match the recorded outcome elements. Unknown children, nested suites, unstructured text directly inside suite/testcase containers and testcase `status`/`result` attributes return **2**, with no partial snapshot. Those attributes are unsupported outcome indicators, including when added by a customized pytest report. Known properties, captured output, outcome body text and ordinary location attributes remain supported.
+
+A skipped testcase with a teardown error becomes `failed`; both XML outcome counters still count. Duplicate IDs remain unsupported, including reports with separate failure and teardown-error cases for the same ID. Older pytest versions can also emit inconsistent testcase counts around teardown errors; these reports still return **2**, rather than being repaired or partially converted. [Evidence-boundary tests](tests/test_junit_evidence.py) exercise these rules. A self-consistent report can still omit work; the converter cannot prove which tests should have run.
+
 [Follow Dave on GitHub](https://github.com/dkupratis-debug) for Python checks that find missing tests in passing builds.
 
 ## Try the fictional release review
